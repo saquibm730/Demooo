@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reliance Tailor – Admin Fixed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --primary: #1E3A5F;
+      --accent: #D4AF37;
+      --bg: #F8F9FA;
+    }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+    }
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 400;
+    }
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, var(--primary), #2c4b73);
+      color: white;
+    }
+    .btn {
+      background: var(--accent);
+      padding: 10px 20px;
+      text-decoration: none;
+      color: #000;
+      border-radius: 40px;
+      display: inline-block;
+      margin: 5px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+    }
+    section {
+      padding: 50px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .services {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .card {
+      flex: 1 1 200px;
+      background: white;
+      padding: 30px 15px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .gallery img:hover {
+      transform: scale(1.02);
+    }
+    footer {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 25px;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+    .modal-content {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      max-width: 400px;
+      width: 90%;
+    }
+    .modal img {
+      max-width: 90%;
+      max-height: 80vh;
+      border-radius: 10px;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+    button.btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+    }
+    #admin {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      max-width: 600px;
+      margin: 30px auto;
+    }
+    .order-item {
+      background: #f1f3f5;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Reliance Tailor</h2>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#order">Order</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Reliance Tailor</h1>
+  <p>Crafted with Precision, Stitched with Trust.</p>
+  <p>Owner: Mohammed KHALID | Serving Since 2003</p>
+  <a href="upi://pay?pa=mohdkhalidnazeer79211@ibl&pn=Reliance%20Tailor&am=100&cu=INR" class="btn">Pay ₹100 Advance</a>
+  <a href="https://wa.me/919839059226" class="btn">WhatsApp</a>
+</section>
+
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="services">
+    <div class="card">🧥 Suiting</div>
+    <div class="card">👔 Pant & Shirt</div>
+    <div class="card">🥻 Kurta Pyjama</div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Our Stitching Gallery</h2>
+  <div class="gallery" id="galleryContainer"></div>
+</section>
+
+<section id="order">
+  <h2>Request a Tailoring</h2>
+  <form id="orderForm">
+    <input type="text" id="orderName" placeholder="Your Name" required>
+    <input type="tel" id="orderPhone" placeholder="Phone Number" required>
+    <select id="orderGarment">
+      <option>Suit</option>
+      <option>Pant</option>
+      <option>Shirt</option>
+      <option>Kurta Pyjama</option>
+      <option>Blazer</option>
+    </select>
+    <textarea id="orderDetails" placeholder="Measurements / Special requests" rows="3"></textarea>
+    <button type="submit" class="btn">Submit Order</button>
+  </form>
+</section>
+
+<section id="contact">
+  <h2>Visit Our Shop</h2>
+  <p>📍 Shanti Market Chowk, Azamgarh</p>
+  <p>📞 <a href="tel:9839059226" style="color: var(--primary);">9839059226</a></p>
+  <a href="https://maps.app.goo.gl/SNPmukHpipL3Zrau7" target="_blank">
+    <div style="background:#e9ecef; padding:20px; border-radius:16px; text-align:center;">
+      🗺️ Get Directions on Google Maps
+    </div>
+  </a>
+</section>
+
+<footer>
+  <p onclick="openAdminPanel()" style="cursor: pointer;">© 2025 Reliance Tailor | Crafted by Mohammed KHALID</p>
+  <p style="font-size:0.9rem">📍 Shanti Market Chowk, Azamgarh | 📞 9839059226</p>
+</footer>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <h3>Admin Login</h3>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="performLogin()" class="btn">Login</button>
+    <button onclick="closeModal('loginModal')" style="background:#ccc;">Cancel</button>
+  </div>
+</div>
+
+<!-- Admin Panel -->
+<div id="adminPanel" style="display: none;">
+  <div style="max-width:800px; margin:20px auto; background:white; padding:25px; border-radius:16px;">
+    <h2>🧑‍💼 Admin Panel</h2>
+    <button onclick="logout()" style="width:auto; background:crimson; color:white; float:right;">Logout</button>
+    <div style="clear:both;"></div>
+
+    <h3>➕ Add Gallery Image</h3>
+    <input type="text" id="newImageUrl" placeholder="Image URL (e.g., unsplash or your hosted photo)">
+    <input type="text" id="newCaption" placeholder="Caption (optional)">
+    <button onclick="addGalleryImage()" class="btn">Add to Gallery</button>
+
+    <h3 style="margin-top:30px;">📦 Orders Received</h3>
+    <div id="ordersList"></div>
+  </div>
+</div>
+
+<!-- Image Preview Modal -->
+<div class="modal" id="imageModal" onclick="this.style.display='none'">
+  <img id="modalImage" src="" alt="Preview">
+</div>
+
+<script>
+  // ==================== GLOBAL ====================
+  const STORAGE_GALLERY = 'reliance_gallery';
+  const STORAGE_ORDERS = 'reliance_orders';
+
+  // Default gallery images (you can replace these URLs with your own)
+  const defaultGallery = [
+    { url: 'https://images.unsplash.com/photo-1593032465175-481ac7f401a0?w=400', caption: 'Bespoke Suit' },
+    { url: 'https://images.unsplash.com/photo-1520975922203-bbe5d0b0f69b?w=400', caption: 'Formal Shirt' },
+    { url: 'https://images.unsplash.com/photo-1584376535829-8a7c7b0c1b3a?w=400', caption: 'Kurta Pyjama' }
+  ];
+
+  // Load gallery from localStorage or use defaults
+  let galleryItems = JSON.parse(localStorage.getItem(STORAGE_GALLERY)) || defaultGallery;
+
+  // ==================== GALLERY RENDER ====================
+  function renderGallery() {
+    const container = document.getElementById('galleryContainer');
+    container.innerHTML = '';
+    galleryItems.forEach((item, index) => {
+      const img = document.createElement('img');
+      img.src = item.url;
+      img.alt = item.caption || 'Tailored piece';
+      img.onclick = () => openImageModal(item.url);
+      container.appendChild(img);
+    });
+  }
+
+  // Open large image
+  function openImageModal(url) {
+    const modal = document.getElementById('imageModal');
+    document.getElementById('modalImage').src = url;
+    modal.style.display = 'flex';
+  }
+
+  // ==================== ORDER FORM ====================
+  document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('orderName').value.trim();
+    const phone = document.getElementById('orderPhone').value.trim();
+    const garment = document.getElementById('orderGarment').value;
+    const details = document.getElementById('orderDetails').value.trim();
+
+    if (!name || !phone) {
+      alert('Please fill name and phone');
+      return;
+    }
+
+    const orders = JSON.parse(localStorage.getItem(STORAGE_ORDERS)) || [];
+    orders.push({ name, phone, garment, details, date: new Date().toLocaleString() });
+    localStorage.setItem(STORAGE_ORDERS, JSON.stringify(orders));
+
+    alert('Thank you! We will contact you shortly to confirm measurements.');
+    this.reset();
+  });
+
+  // ==================== ADMIN ====================
+  const ADMIN_USER = 'shhakkibb';
+  const ADMIN_PASS = 'reliance@2003';
+
+  function openAdminPanel() {
+    document.getElementById('loginModal').style.display = 'flex';
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+  }
+
+  function performLogin() {
+    const user = document.getElementById('username').value;
+    const pass = document.getElementById('password').value;
+    if (user === ADMIN_USER && pass === ADMIN_PASS) {
+      closeModal('loginModal');
+      document.getElementById('adminPanel').style.display = 'block';
+      loadOrdersForAdmin();
+    } else {
+      alert('Invalid credentials');
+    }
+  }
+
+  function logout() {
+    document.getElementById('adminPanel').style.display = 'none';
+  }
+
+  // Load orders into admin panel
+  function loadOrdersForAdmin() {
+    const orders = JSON.parse(localStorage.getItem(STORAGE_ORDERS)) || [];
+    const container = document.getElementById('ordersList');
+    if (orders.length === 0) {
+      container.innerHTML = '<p>No orders yet.</p>';
+      return;
+    }
+    container.innerHTML = orders.map(o => `
+      <div class="order-item">
+        <strong>${o.name}</strong> (${o.phone})<br>
+        <small>${o.garment} | ${o.details || 'no details'}</small><br>
+        <small style="color:gray;">${o.date}</small>
+      </div>
+    `).join('');
+  }
+
+  // Add new gallery image (admin)
+  function addGalleryImage() {
+    const urlInput = document.getElementById('newImageUrl');
+    const captionInput = document.getElementById('newCaption');
+    const url = urlInput.value.trim();
+    if (!url) {
+      alert('Please enter an image URL');
+      return;
+    }
+    // You can add caption support later if you want
+    galleryItems.push({ url: url, caption: captionInput.value.trim() || 'New item' });
+    localStorage.setItem(STORAGE_GALLERY, JSON.stringify(galleryItems));
+    renderGallery();
+    urlInput.value = '';
+    captionInput.value = '';
+    alert('Image added to gallery!');
+  }
+
+  // Close modal when clicking outside image
+  window.onclick = function(event) {
+    const modals = document.getElementsByClassName('modal');
+    for (let m of modals) {
+      if (event.target === m) {
+        m.style.display = 'none';
+      }
+    }
+  };
+
+  // Initialize gallery on page load
+  renderGallery();
+
+  // Also if admin panel is shown after login, we refresh orders
+  // but orders are loaded inside login.
+</script>
+
+</body>
+</html>
